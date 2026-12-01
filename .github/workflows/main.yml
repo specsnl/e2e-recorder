@@ -1,0 +1,50 @@
+name: Main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  actions: write
+  packages: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  linting:
+    name: Linting
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Hadolint
+        uses: hadolint/hadolint-action@v3.5.0
+
+  build:
+    name: Build
+    uses: specsnl/github-actions/.github/workflows/build.yml@3.1.0
+    needs: linting
+    strategy:
+      fail-fast: false
+      matrix:
+        runs-on:
+          - os: ubuntu-26.04
+            platform: linux/amd64
+          - os: ubuntu-26.04-arm
+            platform: linux/arm64
+    with:
+      runs-on: ${{ matrix.runs-on.os }}
+      platform: ${{ matrix.runs-on.platform }}
+      image-name: ghcr.io/${{ github.repository }}
+
+  merge:
+    name: Merge
+    uses: specsnl/github-actions/.github/workflows/merge.yml@3.1.0
+    needs: build
+    with:
+      runs-on: ubuntu-26.04
+      image-name: ghcr.io/${{ github.repository }}

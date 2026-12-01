@@ -1,0 +1,8 @@
+{
+  "name": "e2e-recorder",
+  "private": true,
+  "description": "Records Playwright end-to-end scenarios as videos",
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}
