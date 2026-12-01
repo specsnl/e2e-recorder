@@ -3,6 +3,6 @@
   "private": true,
   "description": "Records Playwright end-to-end scenarios as videos",
   "devDependencies": {
-    "@playwright/test": "1.49.1"
+    "@playwright/test": "1.65.1"
   }
 }
