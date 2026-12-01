@@ -72,7 +72,9 @@ export const test = base.extend({
 
 /** Glides the cursor to the middle of the element. */
 export async function moveTo(page: Page, target: Locator, steps = 30): Promise<void> {
-  await target.scrollIntoViewIfNeeded();
+  // Centre the element, so it stays clear of the caption bar at the bottom.
+  await target.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(200);
   const box = await target.boundingBox();
 
   if (box) {
