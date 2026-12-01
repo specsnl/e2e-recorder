@@ -20,9 +20,9 @@ WORKDIR /opt/recorder
 COPY recorder/package.json recorder/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
-COPY recorder/playwright.config.ts recorder/record.sh ./
+COPY recorder/playwright.config.ts recorder/recorder.ts recorder/record.sh ./
 RUN chmod +x record.sh
 
-# A project mounts its specs at /opt/recorder/e2e (so they resolve @playwright/test from this
-# image) and an output directory at /output.
+# A project mounts its specs at /opt/recorder/e2e (so they resolve @playwright/test and the
+# '../recorder' helpers from this image) and an output directory at /output.
 ENTRYPOINT ["/opt/recorder/record.sh"]

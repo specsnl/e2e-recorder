@@ -37,7 +37,19 @@ The videos end up in `/output`, one `.mp4` per spec file. The exit code is the o
 | `E2E_LOCALE`     | Browser locale.                                                                   | `nl-NL` |
 | `E2E_TIMEOUT_MS` | Timeout per scenario.                                                             | `180000` |
 
-Videos are 1280×720. A scenario can narrate itself by injecting a caption bar into the page.
+Videos are 1280×720. Playwright does not draw the mouse pointer in its videos, so scenarios import the helpers
+from `../recorder` (this repository's `recorder/recorder.ts`):
+
+```ts
+import { caption, check, click, expect, highlight, test } from '../recorder';
+```
+
+| Helper                     | Description                                                                       |
+|----------------------------|-----------------------------------------------------------------------------------|
+| `test`                     | Playwright's `test` with a visible cursor and click ripple in every page.         |
+| `click`, `check`           | Glide the cursor to the element first, then click or check it.                    |
+| `highlight(page, locator)` | Glide the cursor to the element and pulse a red ring around it for a moment.      |
+| `caption(page, text)`      | Show a narration bar at the bottom of the page.                                   |
 
 ## Development
 
