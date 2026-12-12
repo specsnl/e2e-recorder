@@ -3,7 +3,7 @@
 
 # Keep the image tag and the @playwright/test version in recorder/package.json identical.
 # Playwright images: https://mcr.microsoft.com/en-us/artifact/mar/playwright/tags
-FROM mcr.microsoft.com/playwright:v1.49.1-noble
+FROM mcr.microsoft.com/playwright:v1.66.0-noble
 
 ENV HOME=/tmp \
     CI=1 \
