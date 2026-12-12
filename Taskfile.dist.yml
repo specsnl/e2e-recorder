@@ -29,3 +29,17 @@ tasks:
         hadolint
         -
         < Dockerfile
+
+  shell:
+    desc: Open an interactive shell in the E2E recorder image
+    interactive: true
+    cmds:
+      - docker run
+        --interactive
+        --tty
+        --rm
+        --user "$(id -u):$(id -g)"
+        --entrypoint /bin/bash
+        --volume "$(pwd):/workspace"
+        --workdir /workspace
+        {{.DOCKER_REPO}}/{{.DOCKER_OWNER}}/{{.DOCKER_IMAGE_NAME}}:latest
