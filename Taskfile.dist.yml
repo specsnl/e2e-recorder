@@ -31,7 +31,7 @@ tasks:
         < Dockerfile
 
   shell:
-    desc: Open an interactive shell in the E2E recorder image
+    desc: Interactive shell in the E2E recorder image, with the current directory mounted
     interactive: true
     cmds:
       - docker run

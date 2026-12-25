@@ -27,15 +27,15 @@ docker run --rm \
 
 The videos end up in `/output`, one `.mp4` per spec file. The exit code is the one of Playwright.
 
-| Mount / variable | Description                                                                       | Default |
-|------------------|-----------------------------------------------------------------------------------|---------|
-| `/opt/recorder/e2e` | The project's specs. Mount it here so the specs resolve `@playwright/test`.    |         |
-| `/output`        | Where the `.mp4` files are written.                                               |         |
-| `E2E_BASE_URL`   | Base URL of the app, required.                                                    |         |
-| `E2E_HOST_MAP`   | Comma separated `host=target` pairs, to keep the URLs the app generates working inside a Docker network. | |
-| `E2E_SLOW_MO_MS` | Delay between actions, so the video is readable.                                  | `400`   |
-| `E2E_LOCALE`     | Browser locale.                                                                   | `nl-NL` |
-| `E2E_TIMEOUT_MS` | Timeout per scenario.                                                             | `180000` |
+| Mount / variable    | Description                                                                                              | Default  |
+|---------------------|----------------------------------------------------------------------------------------------------------|----------|
+| `/opt/recorder/e2e` | The project's specs. Mount it here so the specs resolve `@playwright/test`.                              |          |
+| `/output`           | Where the `.mp4` files are written.                                                                      |          |
+| `E2E_BASE_URL`      | Base URL of the app, required.                                                                           |          |
+| `E2E_HOST_MAP`      | Comma separated `host=target` pairs, to keep the URLs the app generates working inside a Docker network. |          |
+| `E2E_SLOW_MO_MS`    | Delay between actions, so the video is readable.                                                         | `400`    |
+| `E2E_LOCALE`        | Browser locale.                                                                                          | `nl-NL`  |
+| `E2E_TIMEOUT_MS`    | Timeout per scenario.                                                                                    | `180000` |
 
 Videos are 1280×720. Playwright does not draw the mouse pointer in its videos, so scenarios import the helpers
 from `../recorder` (this repository's `recorder/recorder.ts`):
@@ -44,25 +44,25 @@ from `../recorder` (this repository's `recorder/recorder.ts`):
 import { caption, check, click, expect, highlight, test } from '../recorder';
 ```
 
-| Helper                     | Description                                                                       |
-|----------------------------|-----------------------------------------------------------------------------------|
-| `test`                     | Playwright's `test` with a visible cursor and click ripple in every page.         |
-| `click`, `check`           | Glide the cursor to the element first, then click or check it.                    |
-| `highlight(page, locator)` | Glide the cursor to the element and pulse a red ring around it for a moment.      |
-| `caption(page, text)`      | Show a narration bar at the bottom of the page.                                   |
-
-## Task
-
-Run `task --list` from the checkout to see the available [Task](https://taskfile.dev/) commands:
-
-| Task | Description |
-|------|-------------|
-| `task build` | Lint the Dockerfile and build the E2E recorder image. |
-| `task lint` | Check the Dockerfile with Hadolint. |
-| `task shell` | Open Bash in the E2E recorder image with the checkout mounted at `/workspace`. |
-
-A local `Taskfile.yml` can override `Taskfile.dist.yml` and is ignored by Git.
+| Helper                     | Description                                                                  |
+|----------------------------|------------------------------------------------------------------------------|
+| `test`                     | Playwright's `test` with a visible cursor and click ripple in every page.    |
+| `click`, `check`           | Glide the cursor to the element first, then click or check it.               |
+| `highlight(page, locator)` | Glide the cursor to the element and pulse a red ring around it for a moment. |
+| `caption(page, text)`      | Show a narration bar at the bottom of the page.                              |
 
 ## Development
 
 The Playwright image tag in the `Dockerfile` and the `@playwright/test` version in `recorder/package.json` must match.
+
+## Task
+
+This project uses [Task](https://taskfile.dev) (a task runner / build tool).
+
+Available tasks for this project:
+
+```sh
+* build:               Build the E2E recorder image
+* lint:                Apply a Dockerfile linter (https://github.com/hadolint/hadolint)
+* shell:               Interactive shell in the E2E recorder image, with the current directory mounted
+```
