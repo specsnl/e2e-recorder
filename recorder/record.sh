@@ -15,7 +15,7 @@ npx playwright test "$@" || status=$?
 while IFS= read -r -d '' video; do
   # Playwright names the directory <spec file>-<hash>-<test title>; keep the spec file part.
   name="$(basename "$(dirname "${video}")" | sed -E 's/-[0-9a-f]{5}-.*$//')"
-  ffmpeg -y -loglevel error -i "${video}" \
+  ffmpeg -nostdin -y -loglevel error -i "${video}" \
     -c:v libx264 -pix_fmt yuv420p -movflags +faststart \
     "${output_dir}/${name}.mp4"
   echo "Video: ${output_dir}/${name}.mp4"
