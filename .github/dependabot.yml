@@ -1,0 +1,34 @@
+# For all configuration options:
+# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+
+# The Playwright image and @playwright/test must have the same version, so they are bumped in one pull request.
+multi-ecosystem-groups:
+  playwright:
+    schedule:
+      interval: weekly
+    labels:
+      - docker
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - github-actions
+    groups:
+      specsnl-actions:
+        patterns:
+          - "specsnl/github-actions*"
+  - package-ecosystem: docker
+    directory: /
+    patterns:
+      - "*"
+    multi-ecosystem-group: playwright
+  - package-ecosystem: npm
+    directory: /recorder
+    patterns:
+      - "*"
+    multi-ecosystem-group: playwright
