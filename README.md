@@ -65,4 +65,7 @@ Available tasks for this project:
 * build:               Build the E2E recorder image
 * lint:                Apply a Dockerfile linter (https://github.com/hadolint/hadolint)
 * shell:               Interactive shell in the E2E recorder image, with the current directory mounted
+* md:check:            Check the style of Markdown files with markdownlint
+* md:fix:              Fix Markdown style — align tables, then apply autofixable lint rules
+* md:fix-tables:       Align table spacing in Markdown files
 ```

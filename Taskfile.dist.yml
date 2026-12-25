@@ -1,5 +1,8 @@
 version: "3"
 
+includes:
+  md: ./taskfiles/Taskfile.md.yml
+
 silent: true
 
 vars:
