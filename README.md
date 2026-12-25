@@ -51,10 +51,18 @@ import { caption, check, click, expect, highlight, test } from '../recorder';
 | `highlight(page, locator)` | Glide the cursor to the element and pulse a red ring around it for a moment.      |
 | `caption(page, text)`      | Show a narration bar at the bottom of the page.                                   |
 
-## Development
+## Task
 
-```sh
-task build   # lint the Dockerfile and build ghcr.io/specsnl/e2e-recorder:latest
-```
+Run `task --list` from the checkout to see the available [Task](https://taskfile.dev/) commands:
+
+| Task | Description |
+|------|-------------|
+| `task build` | Lint the Dockerfile and build the E2E recorder image. |
+| `task lint` | Check the Dockerfile with Hadolint. |
+| `task shell` | Open Bash in the E2E recorder image with the checkout mounted at `/workspace`. |
+
+A local `Taskfile.yml` can override `Taskfile.dist.yml` and is ignored by Git.
+
+## Development
 
 The Playwright image tag in the `Dockerfile` and the `@playwright/test` version in `recorder/package.json` must match.
