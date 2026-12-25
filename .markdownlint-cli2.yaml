@@ -1,0 +1,15 @@
+# CLI config: https://github.com/DavidAnson/markdownlint-cli2?tab=readme-ov-file#markdownlint-cli2jsonc
+# Lint rules: https://github.com/DavidAnson/markdownlint?tab=readme-ov-file#rules--aliases
+
+config:
+  line-length:
+    line_length: 120
+    tables: false
+  ul-style:
+    style: dash
+
+globs:
+  - '**/*.md'
+
+gitignore: true
+showFound: true
