@@ -25,7 +25,17 @@ docker run --rm \
   ghcr.io/specsnl/e2e-recorder:latest [playwright test arguments, i.e. a spec file]
 ```
 
-The videos end up in `/output`, one `.mp4` per spec file. The exit code is the one of Playwright.
+Every test gets its own `.mp4` in `/output`, and a rerun gives the same file names. The exit code is the one of
+Playwright.
+
+- The name is `<spec file>-<test title>.mp4`, for example `orders-first-scenario.mp4`. For a spec file in a
+  subdirectory it starts with that directory.
+- Playwright shortens a long name and puts a hash in it to keep it unique, for example
+  `orders-an-administrator-ca-165e3-er-for-an-existing-customer.mp4`.
+- Every extra page or popup of a test gets its own video: `orders-first-scenario_video-1.mp4`, `_video-2` and so on.
+  Pages in a context the test creates itself with `browser.newContext()` are not recorded.
+- Playwright replaces spaces and punctuation with a `-`. When two names only differ in punctuation, Playwright
+  overwrites the first video with the second, so give those tests clearly different titles.
 
 | Mount / variable    | Description                                                                                              | Default  |
 |---------------------|----------------------------------------------------------------------------------------------------------|----------|
